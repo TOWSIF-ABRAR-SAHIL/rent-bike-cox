@@ -170,7 +170,9 @@ app.use(cors({
     // subdomain so the sandbox/live gateway callbacks (POST back from the
     // payment page) are not blocked by CORS.
     const isSslCommerz = typeof origin === 'string' && /^https:\/\/(.*\.)?sslcommerz\.com$/.test(origin);
-    if (!origin || allowedOrigins.includes(origin) || isSslCommerz) {
+    // Vercel preview deployments for this project (unique hash prefixes per push)
+    const isVercelPreview = typeof origin === 'string' && /^https:\/\/rent-bike-cox-next[a-z0-9-]*\.vercel\.app$/.test(origin);
+    if (!origin || allowedOrigins.includes(origin) || isSslCommerz || isVercelPreview) {
       callback(null, true);
     } else {
       callback(new Error('Not allowed by CORS'));
