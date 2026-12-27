@@ -40,7 +40,7 @@ UserSchema.pre('save', async function () {
   if (!ENCRYPTION_AVAILABLE) return;
 
   if (this.isNew || this.isModified('nid')) {
-    if (this.nid && !this.nid.startsWith('{')) {
+    if (this.nid && !this.nid.includes(':')) {
       // Keyed, not a bare SHA-256 — a 10-digit NID's whole keyspace is enumerable.
       const nidHash = hashIdentifier(this.nid);
       if (nidHash) {
@@ -53,10 +53,10 @@ UserSchema.pre('save', async function () {
       this.nid = encrypt(this.nid);
     }
   }
-  if (this.isModified('license') && this.license && !this.license.startsWith('{')) {
+  if (this.isModified('license') && this.license && !this.license.includes(':')) {
     this.license = encrypt(this.license);
   }
-  if (this.isModified('phoneNumber') && this.phoneNumber && !this.phoneNumber.startsWith('{')) {
+  if (this.isModified('phoneNumber') && this.phoneNumber && !this.phoneNumber.includes(':')) {
     const phoneHash = hashIdentifier(this.phoneNumber);
     if (phoneHash) this.phoneHash = phoneHash;
     this.phoneNumber = encrypt(this.phoneNumber);
@@ -64,7 +64,7 @@ UserSchema.pre('save', async function () {
 });
 
 function decryptField(val) {
-  if (!ENCRYPTION_AVAILABLE || !val || !val.startsWith('{')) return val;
+  if (!ENCRYPTION_AVAILABLE || !val || !val.includes(':')) return val;
   try { return decrypt(val); } catch { return val; }
 }
 

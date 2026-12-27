@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const FAQ = require('../models/FAQ');
 const { sanitize, escapeRegex } = require('../utils/sanitize');
 const logger = require('../utils/logger');
@@ -174,6 +175,9 @@ exports.reorder = async (req, res) => {
 exports.trackHelpful = async (req, res) => {
   try {
     const { helpful } = req.body;
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      return res.status(400).json({ message: 'Invalid FAQ ID format' });
+    }
     const field = helpful ? 'helpfulCount' : 'notHelpfulCount';
     const faq = await FAQ.findByIdAndUpdate(req.params.id, { $inc: { [field]: 1, viewCount: 1 } }, { new: true });
     if (!faq) return res.status(404).json({ message: 'FAQ not found' });

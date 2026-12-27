@@ -151,8 +151,10 @@ app.use(compression());
 const allowedOrigins = [
   process.env.FRONTEND_URL,
   'https://rent-bike-cox.vercel.app',
-  // Next.js dev server (frontend-next/ runs on :3000)
+  'https://rent-bike-cox-next.vercel.app',
+  // Next.js dev server (frontend-next/ runs on :3000; :3001 when 3000 is taken)
   process.env.NODE_ENV !== 'production' ? 'http://localhost:3000' : null,
+  process.env.NODE_ENV !== 'production' ? 'http://localhost:3001' : null,
   'https://sandbox.sslcommerz.com',
   'https://sslcommerz.com',
   // Preview deployments (e.g. frontend-next on Vercel). Comma-separated via
@@ -163,7 +165,12 @@ const allowedOrigins = [
 ].filter(Boolean);
 app.use(cors({
   origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin)) {
+    // Allow requests with no Origin header (server-to-server, direct navigation)
+    // and exact matches from the whitelist. Also accept any sslcommerz.com
+    // subdomain so the sandbox/live gateway callbacks (POST back from the
+    // payment page) are not blocked by CORS.
+    const isSslCommerz = typeof origin === 'string' && /^https:\/\/(.*\.)?sslcommerz\.com$/.test(origin);
+    if (!origin || allowedOrigins.includes(origin) || isSslCommerz) {
       callback(null, true);
     } else {
       callback(new Error('Not allowed by CORS'));

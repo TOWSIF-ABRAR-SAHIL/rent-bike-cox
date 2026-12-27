@@ -2,25 +2,7 @@ const Announcement = require('../models/Announcement');
 const { sanitize } = require('../utils/sanitize');
 const logger = require('../utils/logger');
 
-let announcementsSeeded = false;
 exports.seedAnnouncements = async () => {
-  if (announcementsSeeded) return;
-  const count = await Announcement.countDocuments();
-  if (count === 0) {
-    await Announcement.create({
-      title: 'Welcome to Rent Bike Cox\'s Bazar',
-      message: 'Explore Cox\'s Bazar on two wheels! Browse our collection of bikes, cars, and jeeps.',
-      type: 'banner',
-      position: 'top',
-      pages: ['all'],
-      audience: 'all',
-      isActive: true,
-      isDismissible: true,
-      priority: 10,
-      style: { bgColor: '#f59e0b', textColor: '#000000' },
-      schedule: { startDate: new Date(), endDate: null, showOnce: true, frequency: 'once' }
-    });
-  }
   announcementsSeeded = true;
 };
 

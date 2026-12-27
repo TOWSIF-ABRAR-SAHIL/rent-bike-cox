@@ -10,6 +10,7 @@ const { createJournalEntry } = require('../utils/ledger');
 const { isProcessed, markProcessed, verifyCallbackIntegrity } = require('../utils/callbackGuard');
 const { checkVelocity, recordFraudEvent, getClientIp, isFingerprintBlocked, buildFingerprint } = require('../utils/fraud');
 const { withOptionalTransaction } = require('../utils/withOptionalTransaction');
+const { decrypt } = require('../security/utils/cryptoUtils');
 const bus = require('../events/EventBus');
 const { increment } = require('../utils/metrics');
 const logger = require('../utils/logger');
@@ -27,6 +28,18 @@ function advanceForBooking(booking) {
   const hours = Math.ceil((new Date(booking.endTime) - new Date(booking.startTime)) / (1000 * 60 * 60));
   const advancePercent = booking.advancePercent || getAdvancePercent(hours);
   return { advancePercent, expectedAdvance: roundPaisa(multiplyPaisa(booking.totalPrice, advancePercent)) };
+}
+
+/**
+ * Decrypt a phone number stored in the User model. `.lean()` bypasses Mongoose
+ * post-find/findOne middleware, so the raw DB value (plaintext or colon-format
+ * ciphertext) comes through unchanged. Ciphertext is `iv:tag:cipher` — detect
+ * it by the `:` separator and decrypt; plaintext passes through as-is.
+ */
+function decryptPhone(val) {
+  if (!val || typeof val !== 'string') return val;
+  if (!val.includes(':')) return val; // plaintext — pass through
+  try { return decrypt(val); } catch { return val; }
 }
 
 /**
@@ -211,8 +224,8 @@ exports.initPayment = async (req, res) => {
       cus_city: 'Cox\'s Bazar',
       cus_postcode: '4700',
       cus_country: 'Bangladesh',
-      cus_phone: booking.user.phoneNumber || '01700000000',
-      cus_fax: booking.user.phoneNumber || '01700000000',
+      cus_phone: decryptPhone(booking.user.phoneNumber) || '01700000000',
+      cus_fax: decryptPhone(booking.user.phoneNumber) || '01700000000',
       ship_name: booking.user.name,
       ship_add1: booking.user.address || 'Cox\'s Bazar',
       ship_city: 'Cox\'s Bazar',
