@@ -163,22 +163,25 @@ const allowedOrigins = [
     ? process.env.PREVIEW_URLS.split(',').map((s) => s.trim()).filter(Boolean)
     : []),
 ].filter(Boolean);
-app.use(cors({
-  origin: (origin, callback) => {
-    // Allow requests with no Origin header (server-to-server, direct navigation)
-    // and exact matches from the whitelist. Also accept any sslcommerz.com
-    // subdomain so the sandbox/live gateway callbacks (POST back from the
-    // payment page) are not blocked by CORS.
-    const isSslCommerz = typeof origin === 'string' && /^https:\/\/(.*\.)?sslcommerz\.com$/.test(origin);
-    // Vercel preview deployments for this project (unique hash prefixes per push)
-    const isVercelPreview = typeof origin === 'string' && /^https:\/\/rent-bike-cox-next[a-z0-9-]*\.vercel\.app$/.test(origin);
-    if (!origin || allowedOrigins.includes(origin) || isSslCommerz || isVercelPreview) {
-      callback(null, true);
-    } else {
-      callback(new Error('Not allowed by CORS'));
-    }
-  },
-  credentials: true
+// Payment gateway callbacks (success/fail/cancel/ipn) are browser form POST
+// navigations from SSLCommerz or a bank portal, or server-to-server IPN posts.
+// They are not XHR and must never be blocked by the CORS whitelist — a bank
+// portal's origin would otherwise get a 403 "Not allowed by CORS".
+const PAYMENT_CALLBACK_RE = /^\/api\/payment\/(success|fail|cancel|ipn)(\/|$)/;
+
+app.use(cors((req, callback) => {
+  const origin = req.header('Origin');
+  // Allow requests with no Origin header (server-to-server, direct navigation)
+  // and exact matches from the whitelist. Also accept any sslcommerz.com
+  // subdomain and Vercel preview deployments for this project.
+  const isSslCommerz = typeof origin === 'string' && /^https:\/\/(.*\.)?sslcommerz\.com(\.bd)?$/.test(origin);
+  const isVercelPreview = typeof origin === 'string' && /^https:\/\/rent-bike-cox-next[a-z0-9-]*\.vercel\.app$/.test(origin);
+  const allowedForCallback = PAYMENT_CALLBACK_RE.test(req.path);
+  if (allowedForCallback || !origin || allowedOrigins.includes(origin) || isSslCommerz || isVercelPreview) {
+    callback(null, { origin: true, credentials: true });
+  } else {
+    callback(new Error('Not allowed by CORS'));
+  }
 }));
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true, limit: '1mb' }));
