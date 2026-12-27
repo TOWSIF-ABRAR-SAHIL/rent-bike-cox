@@ -4,9 +4,12 @@ const http = require('http');
 const store_passwd = process.env.SSLCOMMERZ_STORE_PASS || process.env.SSLCOMMERZ_STORE_PASSWORD;
 const is_live = process.env.SSLCOMMERZ_IS_LIVE === 'true';
 
+// Official SSLCommerz validation endpoint (note the capitalization: the
+// lowercase `validationserver.php` path 404s with an HTML page, which made
+// every callback fail verification). Live host is securepay.sslcommerz.com.
 const VALIDATION_URL = is_live
-  ? 'https://secure.sslcommerz.com/validator/api/validationserver.php'
-  : 'https://sandbox.sslcommerz.com/validator/api/validationserver.php';
+  ? 'https://securepay.sslcommerz.com/validator/api/validationserverAPI.php'
+  : 'https://sandbox.sslcommerz.com/validator/api/validationserverAPI.php';
 
 /**
  * Verify an SSLCommerz IPN by calling their validation API.
@@ -25,6 +28,8 @@ function verifyIPN(valId) {
     url.searchParams.set('val_id', valId);
     url.searchParams.set('store_id', process.env.SSLCOMMERZ_STORE_ID);
     url.searchParams.set('store_passwd', store_passwd);
+    url.searchParams.set('format', 'json');
+    url.searchParams.set('v', '1');
 
     const transport = url.protocol === 'https:' ? https : http;
 

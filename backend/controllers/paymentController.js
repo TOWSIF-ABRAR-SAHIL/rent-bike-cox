@@ -21,7 +21,9 @@ const adminNotify = require('../services/AdminNotificationService');
 const store_id = process.env.SSLCOMMERZ_STORE_ID;
 const store_passwd = process.env.SSLCOMMERZ_STORE_PASS || process.env.SSLCOMMERZ_STORE_PASSWORD;
 const is_live = process.env.SSLCOMMERZ_IS_LIVE === 'true';
-const backendUrl = process.env.BACKEND_URL || 'http://localhost:5000';
+// Render injects RENDER_EXTERNAL_URL automatically; use it as a fallback so
+// gateway callback URLs never point at localhost when BACKEND_URL is unset.
+const backendUrl = process.env.BACKEND_URL || process.env.RENDER_EXTERNAL_URL || 'http://localhost:5000';
 const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
 
 function advanceForBooking(booking) {
@@ -300,10 +302,19 @@ exports.paymentSuccess = async (req, res) => {
       return res.redirect(`${frontendUrl}/payment-failed`);
     }
 
-    const { val_id } = req.query;
+    // SSLCommerz returns the customer via an HTML form POST with val_id in the
+    // body; some flows (or manual retries) use GET with val_id in the query.
+    // Read both, otherwise every real POST return fails as "No val_id".
+    const val_id = req.query?.val_id || req.body?.val_id || '';
     if (!val_id) {
-      logger.error('No val_id in redirect — possible bypass', { tag: 'Payment' });
-      await markProcessed(nonce);
+      logger.error('No val_id in redirect — possible bypass', {
+        tag: 'Payment',
+        method: req.method,
+        queryKeys: Object.keys(req.query || {}),
+        bodyKeys: Object.keys(req.body || {}),
+      });
+      // Do NOT poison the nonce here: a malformed browser callback must not
+      // block the server-to-server IPN from confirming a real payment.
       return res.redirect(`${frontendUrl}/payment-failed`);
     }
 
@@ -317,7 +328,8 @@ exports.paymentSuccess = async (req, res) => {
         metadata: { bookingId, tranId, error },
         req,
       });
-      await markProcessed(nonce);
+      // Verification can fail transiently (validator timeout / network). Leave
+      // the nonce open so the IPN or a retry can still confirm the payment.
       return res.redirect(`${frontendUrl}/payment-failed`);
     }
 
