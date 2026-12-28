@@ -239,9 +239,9 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* Mobile panel */}
+      {/* Mobile panel — subtract navbar height + bottom nav height so the last item is never hidden behind the bottom bar */}
       {mobileOpen && (
-        <div ref={mobileMenuRef} className="lg:hidden bg-white border-t border-slate-200 shadow-xl animate-slide-up max-h-[calc(100dvh-72px)] overflow-y-auto">
+        <div ref={mobileMenuRef} className="lg:hidden bg-white border-t border-slate-200 shadow-xl animate-slide-up max-h-[calc(100dvh-72px-4.25rem-env(safe-area-inset-bottom,0px))] overflow-y-auto">
           <div className="px-4 py-4 space-y-1">
             {NAV_LINKS.map(link => {
               const active = isActive(link.to, link.exact);

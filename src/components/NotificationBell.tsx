@@ -100,16 +100,16 @@ const NotificationBell = () => {
       </button>
 
       {open && (
-        <div className="fixed left-3 right-3 top-[76px] z-[120] w-auto rounded-xl shadow-2xl overflow-hidden animate-slide-up lg:absolute lg:left-auto lg:right-0 lg:top-full lg:mt-2 lg:z-[100] lg:w-80" style={{ background: 'var(--bg-card)', border: '1px solid var(--border-base)' }}>
+        <div className="fixed left-3 right-3 top-[76px] z-[120] w-auto rounded-xl shadow-xl overflow-hidden animate-slide-up max-w-[calc(100vw-1.5rem)] lg:absolute lg:left-auto lg:right-0 lg:top-full lg:mt-2 lg:z-[100] lg:w-80 lg:max-w-none" style={{ background: 'var(--bg-card)', border: '1px solid var(--border-base)' }}>
           <div className="px-4 py-3 flex items-center justify-between" style={{ borderBottom: '1px solid var(--border-base)' }}>
             <h3 className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>Notifications</h3>
             {unread > 0 && (
-              <button onClick={markAllRead} className="text-xs flex items-center gap-1" style={{ color: 'var(--accent-text)' }} aria-label="Mark all as read">
+              <button onClick={markAllRead} className="text-xs flex items-center gap-1 shrink-0" style={{ color: 'var(--accent-text)' }} aria-label="Mark all as read">
                 <CheckCheck size={12} /> Mark all read
               </button>
             )}
           </div>
-          <div className="max-h-80 overflow-y-auto">
+          <div className="max-h-[calc(100dvh-240px)] overflow-y-auto lg:max-h-[calc(100dvh-200px)]">
             {notifications.length === 0 ? (
               <p className="p-6 text-center text-sm" style={{ color: 'var(--text-muted)' }}>No notifications</p>
             ) : (

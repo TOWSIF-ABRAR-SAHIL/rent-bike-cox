@@ -88,17 +88,17 @@ const AdminNotificationBell = () => {
       </button>
 
       {open && (
-        <div className="fixed left-3 right-3 top-[76px] z-[120] w-auto glass rounded-2xl border shadow-xl overflow-hidden lg:absolute lg:left-auto lg:right-0 lg:top-full lg:mt-2 lg:z-[100] lg:w-80" style={{ borderColor: 'var(--border-base)' }}>
+        <div className="fixed left-3 right-3 top-[76px] z-[120] w-auto glass rounded-2xl border shadow-xl overflow-hidden animate-slide-up max-w-[calc(100vw-1.5rem)] lg:absolute lg:left-auto lg:right-0 lg:top-full lg:mt-2 lg:z-[100] lg:w-80 lg:max-w-none" style={{ borderColor: 'var(--border-base)' }}>
           <div className="flex items-center justify-between p-4 border-b" style={{ borderColor: 'var(--border-base)' }}>
             <span className="font-semibold text-sm" style={{ color: 'var(--text-primary)' }}>Notifications</span>
             {unreadCount > 0 && (
-              <button onClick={markAllRead} className="text-xs flex items-center gap-1 transition-all hover:opacity-80" style={{ color: 'var(--accent-text)' }} aria-label="Mark all as read">
+              <button onClick={markAllRead} className="text-xs flex items-center gap-1 shrink-0 transition-all hover:opacity-80" style={{ color: 'var(--accent-text)' }} aria-label="Mark all as read">
                 <CheckCheck size={14} /> Mark all read
               </button>
             )}
           </div>
 
-          <div className="max-h-80 overflow-y-auto">
+          <div className="max-h-[calc(100dvh-240px)] overflow-y-auto lg:max-h-[calc(100dvh-200px)]">
             {loading ? (
               <div className="p-4 space-y-2">{[...Array(3)].map((_, i) => <div key={i} className="skeleton h-12 rounded-lg" />)}</div>
             ) : notifications.length === 0 ? (
