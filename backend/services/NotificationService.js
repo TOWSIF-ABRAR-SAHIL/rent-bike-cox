@@ -54,6 +54,27 @@ class NotificationService {
     }
   }
 
+  async notifyRenterNewBooking(booking, renter, { customerName } = {}) {
+    if (!renter?._id) return;
+    const who = customerName || 'A customer';
+    const bikeName = booking.bikeName || 'your vehicle';
+    let when = '';
+    if (booking.startTime) {
+      const start = new Date(booking.startTime);
+      if (!Number.isNaN(start.getTime())) {
+        when = ` for ${start.toLocaleString('en-BD', { dateStyle: 'medium', timeStyle: 'short' })}`;
+      }
+    }
+    const amount = booking.totalPrice != null ? ` Total: ${booking.totalPrice} TK.` : '';
+    await this.createAndNotify(renter._id, {
+      type: 'booking',
+      title: 'New Booking on Your Vehicle',
+      message: `${who} booked ${bikeName}${when}.${amount}`,
+      data: { bookingId: booking._id, action: '/renter-dashboard?tab=bookings' },
+      prefType: 'bookingConfirmation',
+    });
+  }
+
   async notifyBookingCreated(booking, user) {
     await this.createAndNotify(user._id || booking.user, {
       type: 'booking',

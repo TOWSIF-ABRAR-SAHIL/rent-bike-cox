@@ -1,5 +1,6 @@
 const SSLCommerzPayment = require('sslcommerz-lts');
 const Booking = require('../models/Booking');
+const Bike = require('../models/Bike');
 const Coupon = require('../models/Coupon');
 const User = require('../models/User');
 const mongoose = require('mongoose');
@@ -157,6 +158,29 @@ async function notifyPaymentConfirmed(booking, tranId) {
         { _id: booking._id, advancePaid: booking.advancePaid, invoiceNumber: booking.invoiceNumber },
         { _id: user._id, name: user.name },
         { tranId }
+      );
+    }
+
+    const bike = booking.bike
+      ? await Bike.findById(booking.bike).select('renter brand model').lean()
+      : null;
+    if (bike?.renter) {
+      const brand = (bike.brand || '').trim();
+      const model = (bike.model || '').trim();
+      const bikeName = brand && model.toLowerCase().startsWith(brand.toLowerCase())
+        ? model
+        : [brand, model].filter(Boolean).join(' ');
+      await notificationService.notifyRenterNewBooking(
+        {
+          _id: booking._id,
+          bikeName,
+          startTime: booking.startTime,
+          endTime: booking.endTime,
+          totalPrice: booking.totalPrice,
+          invoiceNumber: booking.invoiceNumber,
+        },
+        { _id: bike.renter },
+        { customerName: booking.customerName || user?.name }
       );
     }
   } catch (nErr) {

@@ -430,17 +430,56 @@ export interface Booking {
   createdAt?: string;
   securityDeposit?: number;
   advancePaid?: number;
-  user?: { name?: string; phoneNumber?: string; nid?: string; license?: string };
+  advancePercent?: number;
+  remainingBalance?: number;
+  paymentStatus?: string;
+  paymentMethod?: string;
+  paymentDate?: string;
+  paymentVerifiedBy?: string;
+  user?: {
+    _id?: string;
+    name?: string;
+    email?: string;
+    phoneNumber?: string;
+    nid?: string;
+    license?: string;
+  };
   status?: string;
+  state?: string;
   pickupLocation?: string;
   destination?: string;
   invoiceNumber?: string;
+  bookingCode?: string;
   totalAmount?: number;
   totalPrice?: number;
   startTime?: string;
   endTime?: string;
   packageName?: string;
+  isWalkIn?: boolean;
+  customerName?: string;
+  customerPhone?: string;
+  customerNid?: string;
+  refundAmount?: number;
+  cancellationReason?: string;
   bike?: Bike & { images?: string[] };
+}
+
+export interface RenterBookingStats {
+  total: number;
+  Pending: number;
+  Confirmed: number;
+  Completed: number;
+  Cancelled: number;
+  Expired: number;
+}
+
+export interface RenterBookingsResponse {
+  bookings: Booking[];
+  page: number;
+  limit: number;
+  total: number;
+  pages: number;
+  stats?: Partial<RenterBookingStats>;
 }
 
 export interface SiteContentItem {

@@ -12,6 +12,7 @@ import VehicleHealthCard from '../components/VehicleHealthCard';
 import MaintenanceLogForm from '../components/MaintenanceLogForm';
 import MaintenanceHistory from '../components/MaintenanceHistory';
 import RenterEarnings from '../components/RenterEarnings';
+import RenterBookings from '../components/RenterBookings';
 import dynamic from 'next/dynamic';
 const LiveFleetMap = dynamic(() => import('../components/LiveFleetMap'), {
   ssr: false,
@@ -291,6 +292,15 @@ const RenterDashboard = () => {
   }, [fetchDashboard, fetchMaintenanceOverview]);
 
   useEffect(() => {
+    // Deep link from notifications, e.g. /renter-dashboard?tab=bookings
+    const tabParam = new URLSearchParams(window.location.search).get('tab');
+    if (tabParam && ['vehicles', 'bookings', 'maintenance', 'earnings', 'tracking'].includes(tabParam)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setActiveTab(tabParam);
+    }
+  }, []);
+
+  useEffect(() => {
     if (activeTab === 'maintenance') {
       fetchMaintenanceOverview();
       api.get('/dashboard/my-bikes').then(res => setBikes(res.data)).catch(() => {});
@@ -385,6 +395,7 @@ const RenterDashboard = () => {
       <div className="flex flex-wrap gap-2 mb-6">
         {[
           { key: 'vehicles', label: 'Vehicles', icon: BikeIcon },
+          { key: 'bookings', label: 'Bookings', icon: CalendarCheck },
           { key: 'maintenance', label: 'Maintenance', icon: Wrench },
           { key: 'earnings', label: 'Earnings', icon: DollarSign },
           { key: 'tracking', label: 'Tracking', icon: MapPin },
@@ -547,6 +558,7 @@ const RenterDashboard = () => {
         </div>
       )}
 
+      {activeTab === 'bookings' && <RenterBookings />}
       {activeTab === 'earnings' && <RenterEarnings />}
       {activeTab === 'tracking' && (
         <div className="flex flex-col gap-4">

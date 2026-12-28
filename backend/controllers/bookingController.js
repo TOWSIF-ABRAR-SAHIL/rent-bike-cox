@@ -23,6 +23,40 @@ const logger = require('../utils/logger');
 
 const notificationService = require('../services/NotificationService');
 const adminNotify = require('../services/AdminNotificationService');
+const { decrypt } = require('../security/utils/cryptoUtils');
+
+// Populated User docs returned with `.lean()` bypass the User model's post-find
+// decrypt hooks, so phone numbers arrive as ciphertext unless decrypted here.
+function decryptPhone(val) {
+  if (!val || typeof val !== 'string' || !val.includes(':')) return val;
+  try { return decrypt(val); } catch { return val; }
+}
+
+async function notifyRenterOfBooking({ booking, bike, customerName }) {
+  try {
+    const renterId = bike?.renter?._id || bike?.renter;
+    if (!renterId) return;
+    const brand = (bike.brand || '').trim();
+    const model = (bike.model || '').trim();
+    const bikeName = brand && model.toLowerCase().startsWith(brand.toLowerCase())
+      ? model
+      : [brand, model].filter(Boolean).join(' ');
+    await notificationService.notifyRenterNewBooking(
+      {
+        _id: booking._id,
+        bikeName,
+        startTime: booking.startTime,
+        endTime: booking.endTime,
+        totalPrice: booking.totalPrice,
+        invoiceNumber: booking.invoiceNumber,
+      },
+      { _id: renterId },
+      { customerName }
+    );
+  } catch (nErr) {
+    logger.warn('Renter booking notification failed (non-blocking)', { error: nErr.message });
+  }
+}
 
 const CHECKOUT_TIMEOUT_MS = 5 * 60 * 1000;
 // A checkout may only be kept alive for this long in total. Without a ceiling,
@@ -251,6 +285,14 @@ exports.confirmPayment = async (req, res) => {
           { _id: notifyUser._id, name: notifyUser.name }
         );
       }
+      const notifyBike = await Bike.findById(booking.bike).select('renter brand model').lean();
+      if (notifyBike) {
+        await notifyRenterOfBooking({
+          booking: { ...booking.toObject(), advancePaid: computedAdvance },
+          bike: notifyBike,
+          customerName: booking.customerName || notifyUser?.name,
+        });
+      }
     } catch (nErr) {
       logger.warn('Payment notification failed (non-blocking)', { error: nErr.message });
     }
@@ -452,23 +494,73 @@ exports.getMyBookings = async (req, res) => {
 
 exports.getRenterBookings = async (req, res) => {
   try {
-    if (req.user.role !== 'Renter') return res.status(403).json({ message: 'Access denied' });
+    if (!['Renter', 'Admin'].includes(req.user.role)) return res.status(403).json({ message: 'Access denied' });
     const renterBikes = await Bike.find({ renter: req.user.id }).select('_id').lean();
     const bikeIds = renterBikes.map(b => b._id);
     const page = Math.max(1, parseInt(req.query.page) || 1);
     const limit = Math.min(100, Math.max(1, parseInt(req.query.limit) || 20));
-    const total = await Booking.countDocuments({ bike: { $in: bikeIds } });
-    const bookings = await Booking.find({ bike: { $in: bikeIds } })
-      .skip((page - 1) * limit).limit(limit)
-      .populate('user', 'name email phoneNumber')
-      .populate({
-        path: 'bike',
-        select: 'model brand pricePerHour',
-        populate: { path: 'category', select: 'name slug' },
-      })
-      .sort({ createdAt: -1 })
-      .lean();
-    res.json({ bookings, page, limit, total, pages: Math.ceil(total / limit) });
+    const validStatuses = ['Pending', 'Confirmed', 'Completed', 'Cancelled', 'Expired'];
+    const statusFilter = validStatuses.includes(req.query.status) ? req.query.status : '';
+    const searchQuery = String(req.query.search || '').trim().slice(0, 100);
+    const sortBy = req.query.sort || 'newest';
+
+    const baseFilter = { bike: { $in: bikeIds } };
+    const filter = { ...baseFilter };
+    if (statusFilter) filter.status = statusFilter;
+
+    if (searchQuery) {
+      const regex = { $regex: escapeRegex(searchQuery), $options: 'i' };
+      const matchingUsers = await require('../models/User')
+        .find({ $or: [{ name: regex }, { email: regex }] })
+        .select('_id')
+        .limit(200)
+        .lean();
+      filter.$or = [
+        { user: { $in: matchingUsers.map(u => u._id) } },
+        { customerName: regex },
+        { customerPhone: regex },
+        { invoiceNumber: regex },
+        { bookingCode: regex },
+        { pickupLocation: regex },
+        { destination: regex },
+      ];
+    }
+
+    let sortOption = { createdAt: -1 };
+    if (sortBy === 'oldest') sortOption = { createdAt: 1 };
+    else if (sortBy === 'highest') sortOption = { totalPrice: -1 };
+    else if (sortBy === 'lowest') sortOption = { totalPrice: 1 };
+    else if (sortBy === 'start') sortOption = { startTime: 1 };
+
+    const [total, bookings, statsRows] = await Promise.all([
+      Booking.countDocuments(filter),
+      Booking.find(filter)
+        .skip((page - 1) * limit).limit(limit)
+        .populate('user', 'name email phoneNumber')
+        .populate({
+          path: 'bike',
+          select: 'model brand pricePerHour images',
+          populate: { path: 'category', select: 'name slug' },
+        })
+        .sort(sortOption)
+        .lean(),
+      Booking.aggregate([
+        { $match: baseFilter },
+        { $group: { _id: '$status', count: { $sum: 1 } } },
+      ]),
+    ]);
+
+    for (const booking of bookings) {
+      if (booking.user?.phoneNumber) booking.user.phoneNumber = decryptPhone(booking.user.phoneNumber);
+    }
+
+    const stats = { total: 0, Pending: 0, Confirmed: 0, Completed: 0, Cancelled: 0, Expired: 0 };
+    for (const row of statsRows) {
+      if (row._id && Object.prototype.hasOwnProperty.call(stats, row._id)) stats[row._id] = row.count;
+      stats.total += row.count;
+    }
+
+    res.json({ bookings, page, limit, total, pages: Math.ceil(total / limit), stats });
   } catch (error) {
     logger.error('getRenterBookings error', { tag: 'Booking', message: error.message });
     res.status(500).json({ message: 'Failed to fetch renter bookings' });
@@ -674,6 +766,12 @@ exports.createWalkInBooking = async (req, res) => {
         { type: 'debit', account: 'advance_paid', amount: pricing.totalPrice, description: 'Walk-in full payment' },
         { type: 'credit', account: 'total_fare', amount: pricing.totalPrice, description: 'Walk-in total fare' },
       ],
+    });
+
+    await notifyRenterOfBooking({
+      booking: result.booking,
+      bike,
+      customerName: result.booking.customerName || sanitize(customerName) || 'Walk-in customer',
     });
 
     res.status(201).json({
