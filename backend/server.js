@@ -152,6 +152,7 @@ const allowedOrigins = [
   process.env.FRONTEND_URL,
   'https://rent-bike-cox.vercel.app',
   'https://rent-bike-cox-next.vercel.app',
+  'https://rent-bike-next.vercel.app',
   // Next.js dev server (frontend-next/ runs on :3000; :3001 when 3000 is taken)
   process.env.NODE_ENV !== 'production' ? 'http://localhost:3000' : null,
   process.env.NODE_ENV !== 'production' ? 'http://localhost:3001' : null,
