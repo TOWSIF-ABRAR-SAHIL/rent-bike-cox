@@ -295,7 +295,7 @@ const MessageInbox = () => {
 
       {showStats && stats && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[200] p-4" onClick={() => setShowStats(false)}>
-          <div className="glass rounded-2xl p-6 max-w-lg w-full border" style={{ borderColor: 'var(--border-base)' }} onClick={e => e.stopPropagation()}>
+          <div className="glass rounded-2xl p-6 max-w-lg w-full max-h-[85dvh] overflow-y-auto border" style={{ borderColor: 'var(--border-base)' }} onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-bold" style={{ color: 'var(--text-primary)' }}>Message Stats</h3>
               <button onClick={() => setShowStats(false)} className="p-1" style={{ color: 'var(--text-muted)' }} aria-label="Close">✕</button>

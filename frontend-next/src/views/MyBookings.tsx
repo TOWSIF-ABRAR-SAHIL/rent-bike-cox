@@ -167,8 +167,8 @@ const MyBookings = () => {
         </div>
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-3 mb-5">
-        <div className="relative flex-1">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 mb-5">
+        <div className="relative flex-1 min-w-0">
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: 'var(--text-muted)' }} />
           <input type="text" value={search} onChange={e => { setSearch(e.target.value); setPage(1); }}
             placeholder="Search by bike model..." className="input-dark text-sm w-full pl-9"
@@ -176,12 +176,12 @@ const MyBookings = () => {
           {search && <button onClick={() => { setSearch(''); setPage(1); }} className="absolute right-3 top-1/2 -translate-y-1/2" aria-label="Clear search"><X size={14} style={{ color: 'var(--text-muted)' }} /></button>}
         </div>
         <select value={statusFilter} onChange={e => { setStatusFilter(e.target.value); setPage(1); }}
-          className="input-dark text-sm flex-shrink-0" aria-label="Filter by status">
+          className="input-dark text-sm sm:w-auto! sm:flex-shrink-0 max-w-full" aria-label="Filter by status">
           <option value="">All Statuses</option>
           {STATUSES.filter(Boolean).map(s => <option key={s} value={s}>{s}</option>)}
         </select>
         <select value={sortBy} onChange={e => { setSortBy(e.target.value); setPage(1); }}
-          className="input-dark text-sm flex-shrink-0" aria-label="Sort by">
+          className="input-dark text-sm sm:w-auto! sm:flex-shrink-0 max-w-full" aria-label="Sort by">
           {SORTS.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}
         </select>
       </div>
@@ -295,7 +295,7 @@ const MyBookings = () => {
       {/* Cancel Modal */}
       {cancelModal && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center p-4" style={{ background: 'rgba(0,0,0,0.6)' }}>
-          <div className="glass rounded-2xl p-6 max-w-md w-full">
+          <div className="glass rounded-2xl p-6 max-w-md w-full max-h-[85dvh] overflow-y-auto">
             <h3 className="font-bold text-lg mb-2" style={{ color: 'var(--text-primary)' }}>Cancel Booking</h3>
             <p className="text-sm mb-4" style={{ color: 'var(--text-secondary)' }}>Please select a reason for cancellation. Refund will be calculated based on our cancellation policy.</p>
             <select value={cancelReason} onChange={e => setCancelReason(e.target.value)}

@@ -52,7 +52,8 @@ export const resolveImages = (bike?: Bike | null): string[] => {
 
   if (isScooter(bike)) {
     const valid = cleaned.filter((u) => !u.includes('placehold'));
-    return [...SCOOTER_THUMBS, ...valid].slice(0, 4);
+    // Real bike images take priority; Unsplash scooter thumbs are only a fallback.
+    return valid.length > 0 ? valid.slice(0, 4) : SCOOTER_THUMBS.slice(0, 4);
   }
 
   const out = cleaned.filter((u) => !u.includes('placehold'));

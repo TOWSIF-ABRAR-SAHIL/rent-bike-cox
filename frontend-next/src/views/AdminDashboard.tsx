@@ -41,12 +41,12 @@ import { maskIp } from '../lib/maskIp';
 const TabButton = ({ active, onClick, icon: Icon, children }: { active: boolean; onClick: () => void; icon: LucideIcon; children: ReactNode }) => (
   <button onClick={onClick}
     className={`flex items-center px-4 py-3 min-h-11 rounded-xl text-sm font-medium transition-all duration-200 whitespace-nowrap snap-start ${
-      active ? 'gradient-primary shadow-lg shadow-amber-500/25' : 'glass'
+      active ? 'gradient-primary shadow-lg shadow-amber-500/25' : 'bg-[var(--accent-bg)] border border-[var(--accent-border)]'
     }`}
-    style={active ? { color: 'white' } : { color: 'var(--text-secondary)' }}
+    style={active ? { color: 'black' } : { color: 'var(--accent-text)' }}
     aria-label={`Switch to ${children} tab`}
     aria-pressed={active}
-    onMouseEnter={!active ? e => { e.currentTarget.style.background = 'var(--hover-bg)'; e.currentTarget.style.color = 'var(--text-primary)'; } : undefined}
+    onMouseEnter={!active ? e => { e.currentTarget.style.background = 'var(--accent-bg)'; e.currentTarget.style.color = 'var(--accent-text)'; } : undefined}
     onMouseLeave={!active ? e => { e.currentTarget.style.background = ''; e.currentTarget.style.color = ''; } : undefined}>
     <Icon className="mr-2" size={16} /> {children}
   </button>

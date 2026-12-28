@@ -123,7 +123,7 @@ const BulkOperations = ({ selectedBikes, onClearSelection, onComplete }: { selec
 
       {showConfirm && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center p-4" style={{ background: 'rgba(0,0,0,0.5)' }}>
-          <div className="w-full max-w-md rounded-2xl p-6" style={{ background: 'var(--bg-card)', border: '1px solid var(--border-base)' }} role="dialog" aria-modal="true" aria-label="Confirm bulk action">
+          <div className="w-full max-w-md rounded-2xl p-6 max-h-[85dvh] overflow-y-auto" style={{ background: 'var(--bg-card)', border: '1px solid var(--border-base)' }} role="dialog" aria-modal="true" aria-label="Confirm bulk action">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-lg font-semibold" style={{ color: 'var(--text-primary)' }}>Confirm Action</h3>
               <button onClick={() => setShowConfirm(false)} className="p-1 rounded-md" style={{ color: 'var(--text-muted)' }} aria-label="Close">

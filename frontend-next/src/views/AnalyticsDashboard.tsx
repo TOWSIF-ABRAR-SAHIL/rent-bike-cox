@@ -79,11 +79,11 @@ const AnalyticsDashboard = () => {
             <h1 className="text-2xl sm:text-3xl font-bold" style={{ color: 'var(--text-primary)' }}>Analytics</h1>
             <p className="mt-1 text-sm" style={{ color: 'var(--text-muted)' }}>Business insights and performance metrics</p>
           </div>
-          <div className="flex items-center gap-3 mt-4 sm:mt-0">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 mt-4 sm:mt-0">
             <select
               value={days}
               onChange={e => setDays(Number(e.target.value))}
-              className="px-3 py-2 rounded-lg text-sm outline-none"
+              className="min-w-0 max-w-full px-3 py-2 rounded-lg text-sm outline-none"
               style={{ background: 'var(--input-bg)', border: '1px solid var(--input-border)', color: 'var(--text-primary)' }}
               aria-label="Select time period"
             >

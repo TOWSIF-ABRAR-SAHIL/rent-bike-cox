@@ -25,10 +25,10 @@ const CustomerInsights = ({ data }: { data: CustomerInsightsData }) => {
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-4">
         {cards.map(card => (
-          <div key={card.label} className="p-3 rounded-lg" style={{ background: 'var(--input-bg)' }}>
-            <div className="flex items-center gap-2 mb-1">
-              <card.icon size={14} style={{ color: card.color }} />
-              <span className="text-xs" style={{ color: 'var(--text-muted)' }}>{card.label}</span>
+          <div key={card.label} className="min-w-0 p-3 rounded-lg" style={{ background: 'var(--input-bg)' }}>
+            <div className="flex min-w-0 items-start gap-2 mb-1">
+              <card.icon size={14} className="shrink-0 mt-0.5" style={{ color: card.color }} />
+              <span className="min-w-0 break-words leading-snug text-xs" style={{ color: 'var(--text-muted)' }}>{card.label}</span>
             </div>
             <p className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>{card.value}</p>
           </div>

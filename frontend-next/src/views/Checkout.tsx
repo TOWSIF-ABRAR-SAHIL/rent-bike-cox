@@ -289,13 +289,13 @@ const Checkout = () => {
           <span className="font-bold text-slate-900">Checkout</span>
         </nav>
         <h1 className="text-2xl sm:text-3xl font-black text-slate-900">Complete Your Booking</h1>
-        <ol className="flex items-center gap-2 sm:gap-3 mt-4" aria-label="Checkout progress">
+        <ol className="flex flex-wrap items-center gap-1 sm:gap-3 mt-4" aria-label="Checkout progress">
           {['Select', 'Details', 'Payment'].map((label, i) => {
             const done = i < 2;
             const current = i === 2;
             return (
-              <li key={label} className="flex items-center gap-2 sm:gap-3">
-                {i > 0 && <span className={`h-px w-6 sm:w-8 ${done ? 'bg-teal-500' : 'bg-slate-200'}`} />}
+              <li key={label} className="flex items-center gap-1 sm:gap-3">
+                {i > 0 && <span className={`h-px w-3 sm:w-8 ${done ? 'bg-teal-500' : 'bg-slate-200'}`} />}
                 <span className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-black ${
                   done ? 'bg-teal-500 text-white' : current ? 'bg-orange-500 text-white' : 'bg-white border border-slate-200 text-slate-400'}`}>
                   {done ? '✓' : i + 1}

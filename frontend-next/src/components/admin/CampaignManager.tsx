@@ -273,7 +273,7 @@ const CampaignManager = () => {
 
       {analytics && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[200] p-4" onClick={() => setAnalytics(null)}>
-          <div className="glass rounded-2xl p-6 max-w-md w-full border" style={{ borderColor: 'var(--border-base)' }} onClick={e => e.stopPropagation()}>
+          <div className="glass rounded-2xl p-6 max-w-md w-full max-h-[85dvh] overflow-y-auto border" style={{ borderColor: 'var(--border-base)' }} onClick={e => e.stopPropagation()}>
             <h3 className="font-bold mb-4" style={{ color: 'var(--text-primary)' }}>{analytics.name} - Analytics</h3>
             <div className="grid grid-cols-2 gap-3">
               <div className="p-3 rounded-xl text-center" style={{ background: 'var(--bg-tertiary)' }}>

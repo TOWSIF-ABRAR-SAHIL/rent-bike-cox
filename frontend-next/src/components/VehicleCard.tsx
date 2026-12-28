@@ -87,13 +87,13 @@ const VehicleCard = ({ bike, rating, badge = null }: VehicleCardProps) => {
             {rating ? <><b className="text-slate-800">({(rating.avgRating || 0).toFixed(1)})</b> {rating.total || 0} Reviews</> : 'No reviews'}
           </span>
         </div>
-        <div className="grid grid-cols-3 gap-y-2.5 gap-x-2 mt-4 mb-4 text-[11px] text-slate-600">
-          <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><Gauge size={13} className="text-slate-400 shrink-0" />{conditionLabel}</span>
-          <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><Navigation size={13} className="text-slate-400 shrink-0" />{(bike.currentMileage ?? 0) > 0 ? `${bike.currentMileage} KM` : 'Low KM'}</span>
-          <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><Bike size={13} className="text-slate-400 shrink-0" />{categoryName || 'Vehicle'}</span>
-          <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><Clock size={13} className="text-slate-400 shrink-0" />From {packageStart ? `${packageStart}h` : '1h'}</span>
-          <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><MapPin size={13} className="text-slate-400 shrink-0" />Cox&apos;s Bazar</span>
-          <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><Shield size={13} className="text-slate-400 shrink-0" />Inspected</span>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-y-2.5 gap-x-2 mt-4 mb-4 text-[11px] text-slate-600">
+          <span className="inline-flex min-w-0 items-start gap-1.5 leading-snug"><Gauge size={13} className="text-slate-400 shrink-0 mt-px" /><span className="min-w-0 break-words">{conditionLabel}</span></span>
+          <span className="inline-flex min-w-0 items-start gap-1.5 leading-snug"><Navigation size={13} className="text-slate-400 shrink-0 mt-px" /><span className="min-w-0 break-words">{(bike.currentMileage ?? 0) > 0 ? `${bike.currentMileage} KM` : 'Low KM'}</span></span>
+          <span className="inline-flex min-w-0 items-start gap-1.5 leading-snug"><Bike size={13} className="text-slate-400 shrink-0 mt-px" /><span className="min-w-0 break-words">{categoryName || 'Vehicle'}</span></span>
+          <span className="inline-flex min-w-0 items-start gap-1.5 leading-snug"><Clock size={13} className="text-slate-400 shrink-0 mt-px" /><span className="min-w-0 break-words">From {packageStart ? `${packageStart}h` : '1h'}</span></span>
+          <span className="inline-flex min-w-0 items-start gap-1.5 leading-snug"><MapPin size={13} className="text-slate-400 shrink-0 mt-px" /><span className="min-w-0 break-words">Cox&apos;s Bazar</span></span>
+          <span className="inline-flex min-w-0 items-start gap-1.5 leading-snug"><Shield size={13} className="text-slate-400 shrink-0 mt-px" /><span className="min-w-0 break-words">Inspected</span></span>
         </div>
         <div className="flex items-center justify-between pt-4 border-t border-slate-100 mt-auto">
           <span className="inline-flex items-center gap-1.5 text-[13px] text-slate-500 whitespace-nowrap">

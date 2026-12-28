@@ -4,6 +4,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import Providers from "./providers";
 import Navbar from "@/components/Navbar";
+import AnnouncementBanner from "@/components/AnnouncementBanner";
 import Footer from "@/components/Footer";
 import BottomNav from "@/components/BottomNav";
 import WhatsAppButton from "@/components/WhatsAppButton";
@@ -70,6 +71,7 @@ export default function RootLayout({
           <ServiceWorkerRegister />
           <div className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)] overflow-x-hidden">
             <Navbar />
+            <AnnouncementBanner />
             <main className="pt-[72px]">
               <Suspense fallback={<PageSpinner />}>{children}</Suspense>
             </main>
