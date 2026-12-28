@@ -88,7 +88,7 @@ const AdminNotificationBell = () => {
       </button>
 
       {open && (
-        <div className="fixed left-3 right-3 top-[76px] z-[120] w-auto glass rounded-2xl border shadow-xl overflow-hidden animate-slide-up max-w-[calc(100vw-1.5rem)] lg:absolute lg:left-auto lg:right-0 lg:top-full lg:mt-2 lg:z-[100] lg:w-80 lg:max-w-none" style={{ borderColor: 'var(--border-base)' }}>
+        <div className="fixed left-3 right-3 top-[76px] z-[120] w-auto rounded-2xl border shadow-xl overflow-hidden animate-slide-up max-w-[calc(100vw-1.5rem)] lg:absolute lg:left-auto lg:right-0 lg:top-full lg:mt-2 lg:z-[100] lg:w-80 lg:max-w-none" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-base)' }}>
           <div className="flex items-center justify-between p-4 border-b" style={{ borderColor: 'var(--border-base)' }}>
             <span className="font-semibold text-sm" style={{ color: 'var(--text-primary)' }}>Notifications</span>
             {unreadCount > 0 && (
