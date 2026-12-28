@@ -100,7 +100,7 @@ const NotificationBell = () => {
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full mt-2 w-80 rounded-xl shadow-2xl overflow-hidden z-[100] animate-slide-up" style={{ background: 'var(--bg-card)', border: '1px solid var(--border-base)' }}>
+        <div className="fixed left-3 right-3 top-[76px] z-[120] w-auto rounded-xl shadow-2xl overflow-hidden animate-slide-up lg:absolute lg:left-auto lg:right-0 lg:top-full lg:mt-2 lg:z-[100] lg:w-80" style={{ background: 'var(--bg-card)', border: '1px solid var(--border-base)' }}>
           <div className="px-4 py-3 flex items-center justify-between" style={{ borderBottom: '1px solid var(--border-base)' }}>
             <h3 className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>Notifications</h3>
             {unread > 0 && (

@@ -64,16 +64,16 @@ const AdminNotificationsPage = () => {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 animate-fade-in">
-      <div className="flex items-center justify-between mb-6">
-        <div className="flex items-center gap-3">
-          <Bell size={24} style={{ color: 'var(--accent-text)' }} />
-          <div>
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
+        <div className="flex min-w-0 items-center gap-3">
+          <Bell size={24} className="shrink-0" style={{ color: 'var(--accent-text)' }} />
+          <div className="min-w-0">
             <h1 className="text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>Notifications</h1>
             <p className="text-sm" style={{ color: 'var(--text-muted)' }}>{unreadCount} unread</p>
           </div>
         </div>
         {unreadCount > 0 && (
-          <button onClick={markAllRead} className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all" style={{ background: 'var(--accent-bg)', color: 'var(--accent-text)' }} aria-label="Mark all as read">
+          <button onClick={markAllRead} className="flex shrink-0 items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all" style={{ background: 'var(--accent-bg)', color: 'var(--accent-text)' }} aria-label="Mark all as read">
             <CheckCheck size={16} /> Mark All Read
           </button>
         )}
@@ -119,11 +119,11 @@ const AdminNotificationsPage = () => {
               <span className="w-2 h-2 rounded-full mt-2 shrink-0" style={{ background: severityColor(n.severity ?? '').text }} />
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1 flex-wrap">
-                  <span className="font-medium text-sm" style={{ color: 'var(--text-primary)' }}>{n.title}</span>
-                  <span className="px-2 py-0.5 rounded text-xs font-medium" style={severityColor(n.severity ?? '')}>{n.severity}</span>
-                  <span className="px-2 py-0.5 rounded text-xs" style={{ background: 'var(--bg-tertiary)', color: 'var(--text-muted)' }}>{n.type}</span>
+                  <span className="min-w-0 break-words font-medium text-sm" style={{ color: 'var(--text-primary)' }}>{n.title}</span>
+                  <span className="px-2 py-0.5 rounded text-xs font-medium shrink-0" style={severityColor(n.severity ?? '')}>{n.severity}</span>
+                  <span className="px-2 py-0.5 rounded text-xs shrink-0" style={{ background: 'var(--bg-tertiary)', color: 'var(--text-muted)' }}>{n.type}</span>
                 </div>
-                <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>{n.message}</p>
+                <p className="break-words text-sm" style={{ color: 'var(--text-secondary)' }}>{n.message}</p>
                 <p className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>{new Date(n.createdAt ?? '').toLocaleString()}</p>
               </div>
               {!n.isRead && (

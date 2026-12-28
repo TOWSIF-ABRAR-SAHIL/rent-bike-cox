@@ -466,10 +466,10 @@ const BikeDetails = ({ initialBike = null, initialReviews = null, initialReviewS
 
       {/* Reviews — dark band so the existing review components sit on their native theme */}
       <div className="mt-6 rounded-3xl bg-[#0d0d12] p-5 sm:p-8">
-        <div className="flex items-center justify-between mb-5">
-          <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
             <h2 className="text-xl font-black text-white">Ratings &amp; Reviews</h2>
-            <div className="flex items-center gap-1 text-sm">
+            <div className="flex flex-wrap items-center gap-1 text-sm">
               <Stars value={avgRating} />
               <span className="font-bold text-white">{avgRating ? avgRating.toFixed(1) : '0.0'}</span>
               <span className="text-xs text-slate-400">({totalReviews} reviews)</span>
@@ -477,7 +477,7 @@ const BikeDetails = ({ initialBike = null, initialReviews = null, initialReviewS
           </div>
           {token && (
             <button onClick={() => setShowReviewForm(v => !v)}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium transition-all active:scale-95"
+              className="flex shrink-0 items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-medium transition-all active:scale-95"
               style={{
                 background: 'var(--accent-bg)',
                 color: 'var(--accent-text)',
@@ -522,8 +522,8 @@ const BikeDetails = ({ initialBike = null, initialReviews = null, initialReviewS
       {/* You May Be Interested In */}
       {recommended.length > 0 && (
         <div className="mt-6">
-          <div className="flex items-center justify-between mb-5">
-            <h2 className="text-xl font-black text-slate-900">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <h2 className="min-w-0 text-xl font-black text-slate-900">
               You May Be Interested In
             </h2>
             <Link href="/search" className="text-sm font-bold text-orange-600 hover:underline shrink-0">View all →</Link>

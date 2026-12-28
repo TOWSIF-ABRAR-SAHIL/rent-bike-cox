@@ -33,12 +33,12 @@ const FinancialSummary = ({ data }: { data: FinancialData }) => {
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {cards.map(card => (
-          <div key={card.label} className="p-3 rounded-lg" style={{ background: 'var(--input-bg)' }}>
-            <div className="flex items-center gap-1.5 mb-1">
-              <card.icon size={13} style={{ color: card.color }} />
-              <span className="text-xs" style={{ color: 'var(--text-muted)' }}>{card.label}</span>
+          <div key={card.label} className="min-w-0 p-3 rounded-lg" style={{ background: 'var(--input-bg)' }}>
+            <div className="flex min-w-0 items-start gap-1.5 mb-1">
+              <card.icon size={13} className="shrink-0 mt-0.5" style={{ color: card.color }} />
+              <span className="min-w-0 break-words leading-snug text-xs" style={{ color: 'var(--text-muted)' }}>{card.label}</span>
             </div>
-            <p className="text-sm font-bold" style={{ color: card.color }}>{card.value}</p>
+            <p className="break-words text-sm font-bold" style={{ color: card.color }}>{card.value}</p>
           </div>
         ))}
       </div>

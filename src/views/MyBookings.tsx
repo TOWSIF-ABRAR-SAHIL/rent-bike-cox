@@ -295,7 +295,7 @@ const MyBookings = () => {
       {/* Cancel Modal */}
       {cancelModal && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center p-4" style={{ background: 'rgba(0,0,0,0.6)' }}>
-          <div className="glass rounded-2xl p-6 max-w-md w-full">
+          <div className="glass rounded-2xl p-6 max-w-md w-full max-h-[85dvh] overflow-y-auto">
             <h3 className="font-bold text-lg mb-2" style={{ color: 'var(--text-primary)' }}>Cancel Booking</h3>
             <p className="text-sm mb-4" style={{ color: 'var(--text-secondary)' }}>Please select a reason for cancellation. Refund will be calculated based on our cancellation policy.</p>
             <select value={cancelReason} onChange={e => setCancelReason(e.target.value)}

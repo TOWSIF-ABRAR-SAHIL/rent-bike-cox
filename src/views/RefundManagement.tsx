@@ -366,7 +366,7 @@ const RefundManagement = () => {
       {rejectModal && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center p-4" style={{ background: 'rgba(0,0,0,0.6)' }}
           onClick={() => { setRejectModal(null); setRejectReason(''); }}>
-          <div className="glass rounded-2xl p-6 w-full max-w-md animate-slide-up" onClick={e => e.stopPropagation()}>
+          <div className="glass rounded-2xl p-6 w-full max-w-md max-h-[85dvh] overflow-y-auto animate-slide-up" onClick={e => e.stopPropagation()}>
             <h3 className="text-lg font-bold mb-2 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
               <XCircle size={20} style={{ color: 'var(--danger-text)' }} /> Reject Refund
             </h3>

@@ -99,7 +99,7 @@ const Notifications = () => {
                       {n.type}
                     </span>
                   </div>
-                  <p className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>{n.message}</p>
+                  <p className="break-words text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>{n.message}</p>
                   <p className="text-[10px] mt-2" style={{ color: 'var(--text-muted)' }}>
                     {new Date(n.createdAt ?? '').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
                   </p>

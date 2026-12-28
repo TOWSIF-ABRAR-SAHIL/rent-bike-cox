@@ -110,12 +110,12 @@ const BrandingTab = () => {
   return (
     <div className="space-y-6">
       <div className="glass rounded-2xl p-6 border" style={{ borderColor: 'var(--border-base)' }}>
-        <div className="flex items-center justify-between mb-2">
-          <div className="flex items-center gap-3">
-            <Palette size={20} style={{ color: 'var(--accent-text)' }} />
-            <h3 className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>Branding & Appearance</h3>
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div className="flex min-w-0 items-center gap-3">
+            <Palette size={20} className="shrink-0" style={{ color: 'var(--accent-text)' }} />
+            <h3 className="min-w-0 text-lg font-bold" style={{ color: 'var(--text-primary)' }}>Branding & Appearance</h3>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <button onClick={handleImport} className="px-3 py-2 rounded-xl text-xs font-medium border flex items-center gap-1" style={{ borderColor: 'var(--border-base)', color: 'var(--text-secondary)' }}><Upload size={12} /> Import</button>
             <button onClick={handleExport} className="px-3 py-2 rounded-xl text-xs font-medium border flex items-center gap-1" style={{ borderColor: 'var(--border-base)', color: 'var(--text-secondary)' }}><Download size={12} /> Export</button>
           </div>

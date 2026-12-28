@@ -120,8 +120,8 @@ export default function NotificationPreferences() {
       </div>
 
       {pushSupported && (
-        <div className="glass rounded-xl p-4 mb-6 flex items-center justify-between" style={{ border: '1px solid var(--border-base)' }}>
-          <div className="flex items-center gap-3">
+        <div className="glass rounded-xl p-4 mb-6 flex flex-wrap items-center justify-between gap-3" style={{ border: '1px solid var(--border-base)' }}>
+          <div className="flex min-w-0 items-center gap-3">
             <Smartphone size={20} style={{ color: 'var(--accent-text)' }} />
             <div>
               <p className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>Browser Push Notifications</p>
@@ -144,8 +144,8 @@ export default function NotificationPreferences() {
       )}
 
       <div className="rounded-xl overflow-hidden" style={{ border: '1px solid var(--border-base)' }}>
-        <div className="grid grid-cols-4 gap-0 text-xs font-medium px-4 py-3" style={{ background: 'var(--hover-bg)', color: 'var(--text-muted)' }}>
-          <div>Notification Type</div>
+        <div className="grid grid-cols-[minmax(0,1fr)_repeat(3,44px)] sm:grid-cols-4 gap-0 text-xs font-medium px-3 sm:px-4 py-3" style={{ background: 'var(--hover-bg)', color: 'var(--text-muted)' }}>
+          <div className="pr-2">Notification Type</div>
           {CHANNELS.map(ch => (
             <div key={ch.key} className="text-center flex items-center justify-center gap-1">
               <ch.icon size={12} /> {ch.label}
@@ -154,9 +154,9 @@ export default function NotificationPreferences() {
         </div>
 
         {TYPES.map(type => (
-          <div key={type.key} className="grid grid-cols-4 gap-0 px-4 py-3 items-center"
+          <div key={type.key} className="grid grid-cols-[minmax(0,1fr)_repeat(3,44px)] sm:grid-cols-4 gap-0 px-3 sm:px-4 py-3 items-center"
             style={{ borderTop: '1px solid var(--border-base)' }}>
-            <span className="text-sm" style={{ color: 'var(--text-primary)' }}>{type.label}</span>
+            <span className="pr-2 text-sm" style={{ color: 'var(--text-primary)' }}>{type.label}</span>
             {CHANNELS.map(ch => {
               if (type.key === 'weeklyDigest' && ch.key !== 'email') {
                 return <div key={ch.key} className="text-center text-xs" style={{ color: 'var(--text-muted)' }}>—</div>;
@@ -182,8 +182,8 @@ export default function NotificationPreferences() {
         ))}
 
         {/* Weekly Digest (email only) */}
-        <div className="grid grid-cols-4 gap-0 px-4 py-3 items-center" style={{ borderTop: '1px solid var(--border-base)' }}>
-          <span className="text-sm" style={{ color: 'var(--text-primary)' }}>Weekly Digest</span>
+        <div className="grid grid-cols-[minmax(0,1fr)_repeat(3,44px)] sm:grid-cols-4 gap-0 px-3 sm:px-4 py-3 items-center" style={{ borderTop: '1px solid var(--border-base)' }}>
+          <span className="pr-2 text-sm" style={{ color: 'var(--text-primary)' }}>Weekly Digest</span>
           <div className="text-center">
             <button onClick={() => toggle('email', 'weeklyDigest')}
               className="w-10 h-5 rounded-full transition-colors relative mx-auto"
